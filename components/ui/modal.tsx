@@ -40,7 +40,7 @@ export function Modal({ open, onClose, title, description, children, size = "md"
       onClick={onClose}
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-ink-950/30 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-black/70" />
 
       {/* Card */}
       <div
@@ -52,7 +52,7 @@ export function Modal({ open, onClose, title, description, children, size = "md"
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/60 hover:bg-white/90 flex items-center justify-center text-ink-700 transition-colors z-10"
+          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-ink-100/60 hover:bg-ink-100/90 flex items-center justify-center text-ink-700 transition-colors z-10"
           aria-label="Close"
         >
           <X className="w-4 h-4" />

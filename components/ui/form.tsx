@@ -31,8 +31,8 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
     <input
       ref={ref}
       className={cn(
-        "w-full rounded-2xl bg-white/80 border border-ink-200 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400",
-        "focus:border-teal-500 focus:bg-white outline-none transition-colors",
+        "w-full rounded-2xl bg-ink-100/80 border border-ink-200 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400",
+        "focus:border-teal-500 focus:bg-ink-100 outline-none transition-colors",
         className
       )}
       {...props}
@@ -46,8 +46,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
     <textarea
       ref={ref}
       className={cn(
-        "w-full rounded-2xl bg-white/80 border border-ink-200 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400",
-        "focus:border-teal-500 focus:bg-white outline-none transition-colors resize-none",
+        "w-full rounded-2xl bg-ink-100/80 border border-ink-200 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400",
+        "focus:border-teal-500 focus:bg-ink-100 outline-none transition-colors resize-none",
         className
       )}
       {...props}
@@ -61,8 +61,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
     <select
       ref={ref}
       className={cn(
-        "w-full rounded-2xl bg-white/80 border border-ink-200 px-4 py-3 text-sm text-ink-900",
-        "focus:border-teal-500 focus:bg-white outline-none transition-colors appearance-none",
+        "w-full rounded-2xl bg-ink-100/80 border border-ink-200 px-4 py-3 text-sm text-ink-900",
+        "focus:border-teal-500 focus:bg-ink-100 outline-none transition-colors appearance-none",
         "bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%236f6759%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><polyline points=%226 9 12 15 18 9%22/></svg>')] bg-[length:14px] bg-[position:right_1rem_center] bg-no-repeat pr-10",
         className
       )}
@@ -106,8 +106,8 @@ export function ChipGroup<T extends string | number>({
             className={cn(
               "px-4 py-2 rounded-full text-sm font-medium transition-all border",
               active
-                ? "bg-teal-600 text-white border-teal-600 shadow-soft"
-                : "bg-white/60 text-ink-700 border-ink-200 hover:border-ink-300"
+                ? "bg-teal-600 text-black border-teal-600 shadow-soft"
+                : "bg-ink-100/60 text-ink-700 border-ink-200 hover:border-ink-300"
             )}
           >
             {opt.label}

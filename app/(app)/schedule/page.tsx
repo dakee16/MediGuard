@@ -134,7 +134,7 @@ function ScheduleContent() {
     <div className="space-y-6">
       <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-teal-700 mb-2">
+          <p className="text-[11px] font-mono uppercase tracking-wide text-teal-700 mb-2">
             {completed} of {todaysDoses.length} doses taken{" "}
             {sameDay(selectedDate, today) ? "today" : ""}
           </p>
@@ -164,14 +164,14 @@ function ScheduleContent() {
                 className={cn(
                   "py-3 rounded-2xl flex flex-col items-center gap-1 transition-all",
                   isSelected
-                    ? "bg-teal-600 text-white shadow-soft"
-                    : "hover:bg-white/40 text-ink-700"
+                    ? "bg-teal-600 text-black shadow-soft"
+                    : "hover:bg-ink-100/40 text-ink-700"
                 )}
               >
                 <span
                   className={cn(
                     "text-[10px] font-mono uppercase tracking-wider",
-                    isSelected ? "text-white/80" : "text-ink-500"
+                    isSelected ? "text-black/70" : "text-ink-500"
                   )}
                 >
                   {day}
@@ -318,12 +318,12 @@ function ScheduleContent() {
                         className={cn(
                           "flex items-center justify-center w-12 h-12 rounded-2xl shadow-soft",
                           taken
-                            ? "bg-gradient-to-br from-teal-500 to-teal-700"
-                            : "bg-gradient-to-br from-ink-100 to-ink-200"
+                            ? "bg-teal-700"
+                            : "bg-ink-200"
                         )}
                       >
                         {taken ? (
-                          <Check className="w-5 h-5 text-white" strokeWidth={2.5} />
+                          <Check className="w-5 h-5 text-black" strokeWidth={2.5} />
                         ) : (
                           <Icon className="w-5 h-5 text-ink-700" strokeWidth={2} />
                         )}
@@ -360,7 +360,7 @@ function ScheduleContent() {
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         onClick={() => handleToggleReminders(dose.entry)}
-                        className="hidden sm:inline-flex w-9 h-9 rounded-full bg-white/60 hover:bg-white/90 items-center justify-center text-ink-500 hover:text-ink-700 transition-colors"
+                        className="hidden sm:inline-flex w-9 h-9 rounded-full bg-ink-100/60 hover:bg-ink-100/90 items-center justify-center text-ink-500 hover:text-ink-700 transition-colors"
                         title="Toggle reminder"
                       >
                         {dose.remindersOn ? (
@@ -371,7 +371,7 @@ function ScheduleContent() {
                       </button>
                       <button
                         onClick={() => handleDelete(dose.entry)}
-                        className="hidden sm:inline-flex w-9 h-9 rounded-full bg-white/60 hover:bg-coral-100 items-center justify-center text-ink-500 hover:text-coral-700 transition-colors"
+                        className="hidden sm:inline-flex w-9 h-9 rounded-full bg-ink-100/60 hover:bg-coral-100 items-center justify-center text-ink-500 hover:text-coral-700 transition-colors"
                         title="Delete"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

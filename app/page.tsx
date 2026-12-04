@@ -1,20 +1,6 @@
-import { MarketingNav } from "../components/nav/marketing-nav";
-import { Hero } from "../components/home/hero";
-import { Features } from "../components/home/features";
-import { HowItWorks } from "../components/home/how-it-works";
-import { Testimonials } from "../components/home/testimonials";
-import { Footer, FooterCTA } from "../components/home/footer";
+import { redirect } from "next/navigation";
 
-export default function HomePage() {
-  return (
-    <main className="relative bg-ink-50">
-      <MarketingNav />
-      <Hero />
-      <Features />
-      <HowItWorks />
-      <Testimonials />
-      <FooterCTA />
-      <Footer />
-    </main>
-  );
+// No landing page: the app opens on Nexus (no login: AuthGate starts demo mode automatically).
+export default function Root() {
+  redirect("/nexus");
 }

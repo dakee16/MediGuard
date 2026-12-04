@@ -133,7 +133,7 @@ function NexusContent() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-teal-700 mb-2">9 agents · one model · research prototype</p>
+        <p className="text-[11px] font-mono uppercase tracking-wide text-teal-700 mb-2">9 agents · one model · research prototype</p>
         <h1 className="font-display text-display-md text-ink-950 flex items-center gap-3">
           <Network className="w-8 h-8 text-teal-600" /> MediGuard Nexus
         </h1>
@@ -141,7 +141,7 @@ function NexusContent() {
 
       <div className="flex flex-wrap gap-2">
         {DEMO_SCENARIOS.map((s, i) => (
-          <button key={s.key} onClick={() => loadDemo(i)} className="glass rounded-full px-4 py-2 text-sm text-ink-700 hover:text-teal-700 transition-colors">
+          <button key={s.key} onClick={() => loadDemo(i)} className="glass-button px-4 py-2 text-sm">
             Demo {i + 1}: {s.title}
           </button>
         ))}
@@ -171,18 +171,18 @@ function NexusContent() {
           <Textarea rows={3} value={doc} onChange={(e) => setDoc(e.target.value)} />
         </Field>
         <div className="flex flex-wrap items-center gap-3">
-          <button onClick={locate} className="glass rounded-full px-4 py-2 text-sm text-ink-700 flex items-center gap-2">
+          <button onClick={locate} className="glass-button px-4 py-2 text-sm">
             <MapPin className="w-4 h-4" /> {location ? "Location set" : "Use my location"}
           </button>
           {locError && <span className="text-xs text-coral-600">{locError}</span>}
           <select value={config} onChange={(e) => setConfig(e.target.value as ConfigId)} aria-label="Configuration"
-            className="rounded-full bg-white/80 border border-ink-200 px-4 py-2 text-sm text-ink-900">
+            className="rounded-full bg-ink-100/80 border border-ink-200 px-4 py-2 text-sm text-ink-900">
             {CONFIGS.map((c) => <option key={c.id} value={c.id}>{c.id} · {c.name}</option>)}
           </select>
           <button disabled={busy || !query.trim()} onClick={() => start([config])} className="btn-primary px-5 py-2.5 text-sm disabled:opacity-50">
             {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />} Run {config}
           </button>
-          <button disabled={busy || !query.trim()} onClick={() => start(["A", "E"])} className="glass-strong rounded-full px-5 py-2.5 text-sm font-medium text-teal-700 flex items-center gap-2 disabled:opacity-50">
+          <button disabled={busy || !query.trim()} onClick={() => start(["A", "E"])} className="btn-accent px-5 py-2.5 text-sm disabled:opacity-50">
             <Split className="w-4 h-4" /> Compare A vs E
           </button>
         </div>
@@ -231,7 +231,7 @@ function RunPanel({ run, onMock }: { run: Run; onMock: () => void }) {
           const used = a === "gate" ? gateUsed : !!starts[a];
           return (
             <span key={a} className={cn("px-2.5 py-1 rounded-full text-[11px] font-medium transition-all",
-              working ? "bg-teal-500 text-white animate-pulse" : used ? "bg-teal-500/15 text-teal-800" : "bg-ink-100/70 text-ink-400")}>
+              working ? "bg-teal-500 text-black animate-pulse" : used ? "bg-teal-500/15 text-teal-800" : "bg-ink-100/70 text-ink-400")}>
               {AGENT_LABEL[a]}
             </span>
           );
@@ -258,7 +258,7 @@ function RunPanel({ run, onMock }: { run: Run; onMock: () => void }) {
             </div>
           )}
           {r.needs_confirmation && (
-            <div className="rounded-2xl bg-white/70 border border-ink-200 p-3 text-sm">
+            <div className="rounded-2xl bg-ink-100/70 border border-ink-200 p-3 text-sm">
               <p className="font-medium text-ink-900 mb-1">Please confirm</p>
               <ul className="list-disc pl-5 text-ink-700 space-y-0.5">
                 {(r.confirmation_questions.length ? r.confirmation_questions : ["Which exact medications and strengths do you take?"]).map((q) => <li key={q}>{q}</li>)}
@@ -309,13 +309,13 @@ function describe(e: NexusEvent): string {
   }
 }
 
-const SEV = { high: "bg-coral-500 text-white", moderate: "bg-amber-400 text-amber-950", low: "bg-ink-200 text-ink-700" };
+const SEV = { high: "bg-coral-500 text-black", moderate: "bg-amber-400 text-black", low: "bg-ink-200 text-ink-700" };
 
 function FindingCard({ f, evidence }: { f: Finding; evidence: Record<string, EvidenceItem> }) {
   const [open, setOpen] = useState<string | null>(null);
   const status = f.status === "supported" ? "Supported" : f.status === "rejected" ? "Withdrawn" : "Needs professional review";
   return (
-    <div className={cn("rounded-2xl bg-white/70 border border-ink-200/70 p-3 space-y-2", f.status === "rejected" && "opacity-50 line-through")}>
+    <div className={cn("rounded-2xl bg-ink-100/70 border border-ink-200/70 p-3 space-y-2", f.status === "rejected" && "opacity-50 line-through")}>
       <div className="flex flex-wrap items-center gap-2 text-[11px]">
         <span className={cn("px-2 py-0.5 rounded-full font-semibold uppercase", SEV[f.severity])}>{f.severity}</span>
         <span className="font-mono text-ink-500">{f.type.replace(/_/g, " ")}</span>

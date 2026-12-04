@@ -1,4 +1,11 @@
 import type { Config } from "tailwindcss";
+import defaultColors from "tailwindcss/colors";
+
+// Dark mode: mirror a palette (50<->950, 100<->900 …) so light utilities become dark.
+const mirror = (p: Record<string, string>) => {
+  const keys = Object.keys(p);
+  return Object.fromEntries(keys.map((k, i) => [k, p[keys[keys.length - 1 - i]]]));
+};
 
 const config: Config = {
   content: [
@@ -8,60 +15,62 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["var(--font-fraunces)", "ui-serif", "Georgia"],
+        display: ["var(--font-inter)", "system-ui", "Arial", "sans-serif"], // one sans family for headings and body
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        mono: ["var(--font-inter)", "system-ui", "Arial", "sans-serif"], // labels use the sans too (tabular figures via CSS)
       },
+      // Palettes are mirrored (50<->950 …) for permanent dark mode.
       colors: {
+        amber: mirror(defaultColors.amber),
         // Teal — primary
         teal: {
-          50: "#effaf8",
-          100: "#d7f1ec",
-          200: "#b1e3d9",
-          300: "#82cdc1",
-          400: "#52b3a6",
+          50: "#0c2624",
+          100: "#19403e",
+          200: "#1c4d4a",
+          300: "#21605c",
+          400: "#287872",
           500: "#349990",
-          600: "#287872",
-          700: "#21605c",
-          800: "#1c4d4a",
-          900: "#19403e",
-          950: "#0c2624",
+          600: "#52b3a6",
+          700: "#82cdc1",
+          800: "#b1e3d9",
+          900: "#d7f1ec",
+          950: "#effaf8",
         },
         // Soft coral — accent
         coral: {
-          50: "#fef4f2",
-          100: "#fde7e2",
-          200: "#fbd3ca",
-          300: "#f7b1a2",
-          400: "#f08470",
+          50: "#41130a",
+          100: "#772c1e",
+          200: "#8f2f1d",
+          300: "#ad351f",
+          400: "#cf4127",
           500: "#e35d45",
-          600: "#cf4127",
-          700: "#ad351f",
-          800: "#8f2f1d",
-          900: "#772c1e",
-          950: "#41130a",
+          600: "#f08470",
+          700: "#f7b1a2",
+          800: "#fbd3ca",
+          900: "#fde7e2",
+          950: "#fef4f2",
         },
-        // Warm neutrals — paper-feel base
+        // Neutral greys (dark mode, high contrast: 400+ is readable text)
         ink: {
-          50: "#faf9f7",
-          100: "#f3f1ec",
-          200: "#e6e2d8",
-          300: "#d2cbbc",
-          400: "#aea490",
-          500: "#8a8170",
-          600: "#6f6759",
-          700: "#5a5347",
-          800: "#43403a",
-          900: "#2b2a26",
-          950: "#191815",
+          50: "#121212",
+          100: "#1e1e1e",
+          200: "#2c2c2c",
+          300: "#444444",
+          400: "#a0a0a0",
+          500: "#b8b8b8",
+          600: "#cccccc",
+          700: "#dddddd",
+          800: "#ebebeb",
+          900: "#f5f5f5",
+          950: "#ffffff",
         },
       },
       fontSize: {
         // Editorial display sizes
-        "display-xl": ["clamp(3.5rem, 8vw, 6.5rem)", { lineHeight: "0.95", letterSpacing: "-0.04em" }],
-        "display-lg": ["clamp(2.75rem, 6vw, 4.5rem)", { lineHeight: "1", letterSpacing: "-0.035em" }],
-        "display-md": ["clamp(2rem, 4.5vw, 3.25rem)", { lineHeight: "1.05", letterSpacing: "-0.03em" }],
-        "display-sm": ["clamp(1.5rem, 3vw, 2.25rem)", { lineHeight: "1.1", letterSpacing: "-0.025em" }],
+        "display-xl": ["2.25rem", { lineHeight: "1.2", letterSpacing: "-0.01em" }],
+        "display-lg": ["2rem", { lineHeight: "1.2", letterSpacing: "-0.01em" }],
+        "display-md": ["1.75rem", { lineHeight: "1.25", letterSpacing: "-0.01em" }],
+        "display-sm": ["1.375rem", { lineHeight: "1.3", letterSpacing: "-0.005em" }],
       },
       backdropBlur: {
         "xs": "2px",
@@ -97,11 +106,13 @@ const config: Config = {
         },
       },
       boxShadow: {
-        "glass-sm": "0 1px 2px 0 rgba(25, 64, 62, 0.04), inset 0 1px 0 0 rgba(255, 255, 255, 0.4)",
-        "glass": "0 8px 32px -8px rgba(25, 64, 62, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.5)",
-        "glass-lg": "0 24px 64px -12px rgba(25, 64, 62, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.6)",
-        "soft": "0 1px 2px 0 rgba(25, 64, 62, 0.05), 0 8px 24px -6px rgba(25, 64, 62, 0.08)",
+        // Flat UI: shadow utilities are no-ops.
+        "glass-sm": "none",
+        "glass": "none",
+        "glass-lg": "none",
+        "soft": "none",
       },
+      letterSpacing: { widest: "0.04em" },
     },
   },
   plugins: [],

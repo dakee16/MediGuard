@@ -73,7 +73,7 @@ function ScanContent() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-teal-700 mb-2">
+        <p className="text-[11px] font-mono uppercase tracking-wide text-teal-700 mb-2">
           AI vision · powered by Gemini
         </p>
         <h1 className="font-display text-display-md text-ink-950">Scan a medication</h1>
@@ -88,8 +88,8 @@ function ScanContent() {
             onClick={() => fileInputRef.current?.click()}
             className="glass-tint rounded-3xl p-10 text-left hover:shadow-glass-lg transition-all group"
           >
-            <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 shadow-soft mb-6 group-hover:scale-105 transition-transform">
-              <Camera className="w-6 h-6 text-white" strokeWidth={2} />
+            <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-teal-600 shadow-soft mb-6 group-hover:scale-105 transition-transform">
+              <Camera className="w-6 h-6 text-black" strokeWidth={2} />
             </span>
             <h3 className="font-display text-2xl text-ink-950 mb-2">Use camera</h3>
             <p className="text-sm text-ink-600">Snap a photo of the pill or bottle in front of you</p>
@@ -99,8 +99,8 @@ function ScanContent() {
             onClick={() => fileInputRef.current?.click()}
             className="glass rounded-3xl p-10 text-left hover:shadow-glass-lg transition-all group"
           >
-            <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-coral-300 to-coral-500 shadow-soft mb-6 group-hover:scale-105 transition-transform">
-              <Upload className="w-6 h-6 text-white" strokeWidth={2} />
+            <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-coral-500 shadow-soft mb-6 group-hover:scale-105 transition-transform">
+              <Upload className="w-6 h-6 text-black" strokeWidth={2} />
             </span>
             <h3 className="font-display text-2xl text-ink-950 mb-2">Upload image</h3>
             <p className="text-sm text-ink-600">Choose a clear photo from your device</p>
@@ -251,7 +251,7 @@ function ResultCard({
           disabled={adding || added}
           className={cn(
             "w-full py-3 mt-3 transition-all",
-            added ? "btn-primary !bg-teal-700 cursor-default" : "btn-primary"
+            added ? "btn-primary !bg-teal-400 !border-teal-400 !text-white cursor-default" : "btn-primary"
           )}
         >
           {adding ? (

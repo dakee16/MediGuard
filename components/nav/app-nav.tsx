@@ -1,24 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
-import { Camera, Pill, CalendarDays, MapPin, Home, ShieldPlus, LogOut, User as UserIcon, Sparkles, Network } from "lucide-react";
+import { Camera, Pill, CalendarDays, MapPin, ShieldPlus, User as UserIcon, Sparkles, Network } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { useAuth } from "../../lib/auth-context";
 
+// Nexus is the home page ("/" redirects to it), so it leads and there is no separate Home tab.
 const TABS = [
+  { href: "/nexus", label: "Nexus", icon: Network },
   { href: "/scan", label: "Scan", icon: Camera },
   { href: "/medications", label: "Meds", icon: Pill },
   { href: "/schedule", label: "Schedule", icon: CalendarDays },
   { href: "/pharmacy", label: "Pharmacy", icon: MapPin },
-  { href: "/nexus", label: "Nexus", icon: Network },
 ];
 
 export function AppNav() {
   const pathname = usePathname();
-  const router = useRouter();
-  const { user, signOut, isDemo } = useAuth();
+  const { user, isDemo } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -36,11 +36,6 @@ export function AppNav() {
     }
   }, [menuOpen]);
 
-  async function handleSignOut() {
-    await signOut();
-    router.replace("/");
-  }
-
   const initials = user?.displayName
     ? user.displayName.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase()
     : user?.email
@@ -54,24 +49,10 @@ export function AppNav() {
         <div className="glass-strong rounded-3xl flex flex-col items-center w-full h-full py-6 gap-2">
           <Link
             href="/"
-            className="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 shadow-soft mb-4"
+            className="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-teal-600 shadow-soft mb-4"
             aria-label="MediGuard home"
           >
-            <ShieldPlus className="w-5 h-5 text-white" strokeWidth={2.4} />
-            <span className="absolute inset-0 rounded-2xl bg-gradient-to-tl from-transparent via-white/30 to-white/40 pointer-events-none" />
-          </Link>
-
-          <Link
-            href="/"
-            className={cn(
-              "flex flex-col items-center gap-1 w-14 py-2.5 rounded-2xl transition-all",
-              pathname === "/"
-                ? "bg-teal-500/10 text-teal-700"
-                : "text-ink-500 hover:text-ink-900 hover:bg-white/40"
-            )}
-          >
-            <Home className="w-5 h-5" strokeWidth={2} />
-            <span className="text-[10px] font-medium tracking-wide">Home</span>
+            <ShieldPlus className="w-5 h-5 text-black" strokeWidth={2.4} />
           </Link>
 
           {TABS.map((tab) => {
@@ -85,7 +66,7 @@ export function AppNav() {
                   "flex flex-col items-center gap-1 w-14 py-2.5 rounded-2xl transition-all",
                   active
                     ? "bg-teal-500/10 text-teal-700"
-                    : "text-ink-500 hover:text-ink-900 hover:bg-white/40"
+                    : "text-ink-500 hover:text-ink-900 hover:bg-ink-100/40"
                 )}
               >
                 <Icon className="w-5 h-5" strokeWidth={2} />
@@ -98,7 +79,7 @@ export function AppNav() {
           <div className="mt-auto relative" ref={menuRef}>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="flex items-center justify-center w-11 h-11 rounded-2xl bg-white/60 hover:bg-white/80 text-ink-700 transition-colors text-sm font-medium relative"
+              className="flex items-center justify-center w-11 h-11 rounded-2xl bg-ink-100/60 hover:bg-ink-100/80 text-ink-700 transition-colors text-sm font-medium relative"
               aria-label="Account"
             >
               {user?.photoURL ? (
@@ -124,13 +105,6 @@ export function AppNav() {
                     </p>
                   )}
                 </div>
-                <button
-                  onClick={handleSignOut}
-                  className="flex items-center gap-2 w-full px-3 py-2 rounded-xl text-sm text-ink-700 hover:bg-white/40 transition-colors text-left"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  {isDemo ? "Exit demo" : "Sign out"}
-                </button>
               </div>
             )}
           </div>
@@ -140,17 +114,6 @@ export function AppNav() {
       {/* MOBILE — bottom tab bar */}
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-4 pb-4 pt-2 pointer-events-none">
         <div className="glass-strong rounded-full px-2 py-2 mx-auto max-w-md flex items-center justify-around pointer-events-auto shadow-glass-lg">
-          <Link
-            href="/"
-            className={cn(
-              "flex flex-col items-center justify-center gap-0.5 px-3 py-2 rounded-full transition-all min-w-[56px]",
-              pathname === "/" ? "text-teal-700" : "text-ink-500"
-            )}
-          >
-            <Home className="w-5 h-5" strokeWidth={pathname === "/" ? 2.4 : 2} />
-            <span className="text-[10px] font-medium">Home</span>
-          </Link>
-
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = isActive(tab.href);
@@ -204,13 +167,6 @@ export function AppNav() {
                 </p>
               )}
             </div>
-            <button
-              onClick={handleSignOut}
-              className="flex items-center gap-2 w-full px-3 py-2 rounded-xl text-sm text-ink-700 hover:bg-white/40 transition-colors text-left"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              {isDemo ? "Exit demo" : "Sign out"}
-            </button>
           </div>
         )}
       </div>

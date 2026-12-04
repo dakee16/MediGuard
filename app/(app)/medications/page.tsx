@@ -55,7 +55,7 @@ function MedicationsContent() {
     <div className="space-y-6">
       <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-teal-700 mb-2">
+          <p className="text-[11px] font-mono uppercase tracking-wide text-teal-700 mb-2">
             {meds.length} medications · {refillCount} need refill
           </p>
           <h1 className="font-display text-display-md text-ink-950">Your Medications</h1>
@@ -177,23 +177,23 @@ function MedicationCard({
         <div className="relative shrink-0">
           <div
             className={cn(
-              "w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br shadow-soft",
+              "w-14 h-14 rounded-2xl flex items-center justify-center",
               med.color === "white"
-                ? "from-ink-100 to-ink-200"
+                ? "bg-ink-200"
                 : med.color === "yellow"
-                ? "from-yellow-200 to-yellow-300"
+                ? "bg-yellow-300"
                 : med.color === "amber"
-                ? "from-amber-300 to-amber-500"
+                ? "bg-amber-500"
                 : med.color === "coral"
-                ? "from-coral-300 to-coral-500"
-                : "from-teal-300 to-teal-500"
+                ? "bg-coral-500"
+                : "bg-teal-500"
             )}
           >
-            <Pill className="w-5 h-5 text-ink-700" strokeWidth={2} />
+            <Pill className={"w-5 h-5 " + (med.color === "white" ? "text-ink-700" : "text-black")} strokeWidth={2} />
           </div>
           {lowSupply && (
             <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-coral-500 border-2 border-ink-50 flex items-center justify-center">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+              <span className="w-1.5 h-1.5 rounded-full bg-ink-100" />
             </span>
           )}
         </div>
@@ -225,8 +225,8 @@ function MedicationCard({
             className={cn(
               "h-full rounded-full transition-all duration-700",
               lowSupply
-                ? "bg-gradient-to-r from-coral-400 to-coral-500"
-                : "bg-gradient-to-r from-teal-400 to-teal-500"
+                ? "bg-coral-500"
+                : "bg-teal-500"
             )}
             style={{ width: `${supplyPercent}%` }}
           />
@@ -310,7 +310,7 @@ function MedicationCard({
                       <div className="flex items-center gap-3 text-left">
                         <span className="font-display text-sm text-ink-950">{listing.vendor}</span>
                         {i === 0 && (
-                          <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-teal-600 text-white">
+                          <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-teal-600 text-black">
                             Best price
                           </span>
                         )}

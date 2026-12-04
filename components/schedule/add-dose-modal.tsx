@@ -131,7 +131,7 @@ export function AddDoseModal({ open, onClose, uid, isDemo, medications }: AddDos
                   <button
                     type="button"
                     onClick={() => removeTime(i)}
-                    className="w-10 h-10 rounded-full bg-white/60 hover:bg-coral-100 flex items-center justify-center text-ink-500 hover:text-coral-700 transition-colors"
+                    className="w-10 h-10 rounded-full bg-ink-100/60 hover:bg-coral-100 flex items-center justify-center text-ink-500 hover:text-coral-700 transition-colors"
                     aria-label="Remove time"
                   >
                     <XIcon className="w-4 h-4" />

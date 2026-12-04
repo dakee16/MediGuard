@@ -27,7 +27,7 @@ const sizeMap = {
 };
 
 const variantMap = {
-  primary: "btn-primary text-white font-medium",
+  primary: "btn-primary font-medium",
   glass: "glass-button text-ink-900 font-medium",
   ghost: "text-ink-700 hover:text-ink-900 transition-colors font-medium",
 };

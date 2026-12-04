@@ -59,7 +59,7 @@ function PharmacyContent() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-teal-700 mb-2">
+        <p className="text-[11px] font-mono uppercase tracking-wide text-teal-700 mb-2">
           Live data · Powered by Google Places
         </p>
         <h1 className="font-display text-display-md text-ink-950">Pharmacy</h1>
@@ -70,7 +70,7 @@ function PharmacyContent() {
           onClick={() => setTab("nearby")}
           className={cn(
             "py-2.5 rounded-full font-medium text-sm transition-all relative",
-            tab === "nearby" ? "bg-white text-ink-900 shadow-soft" : "text-ink-600"
+            tab === "nearby" ? "bg-ink-100 text-ink-900 shadow-soft" : "text-ink-600"
           )}
         >
           <span className="inline-flex items-center gap-2">
@@ -82,7 +82,7 @@ function PharmacyContent() {
           onClick={() => setTab("buy")}
           className={cn(
             "py-2.5 rounded-full font-medium text-sm transition-all relative",
-            tab === "buy" ? "bg-white text-ink-900 shadow-soft" : "text-ink-600"
+            tab === "buy" ? "bg-ink-100 text-ink-900 shadow-soft" : "text-ink-600"
           )}
         >
           <span className="inline-flex items-center gap-2">
@@ -376,7 +376,7 @@ function BuyTab({ search, onSearch }: { search: string; onSearch: (s: string) =>
         />
       </LiquidGlass>
 
-      <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-ink-500">
+      <p className="text-[11px] font-mono uppercase tracking-wide text-ink-500">
         {Object.keys(grouped).length} medications · {filtered.length} listings
       </p>
 
@@ -393,7 +393,7 @@ function BuyTab({ search, onSearch }: { search: string; onSearch: (s: string) =>
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="font-display text-sm text-ink-950">{listing.vendor}</p>
                         {i === 0 && (
-                          <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-teal-600 text-white">
+                          <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-teal-600 text-black">
                             Best price
                           </span>
                         )}
@@ -439,19 +439,19 @@ function BuyTab({ search, onSearch }: { search: string; onSearch: (s: string) =>
 // =============================================================================
 
 const MAP_STYLES: google.maps.MapTypeStyle[] = [
-  { elementType: "geometry", stylers: [{ color: "#f3f1ec" }] },
-  { elementType: "labels.text.fill", stylers: [{ color: "#5a5347" }] },
-  { elementType: "labels.text.stroke", stylers: [{ color: "#faf9f7" }] },
+  { elementType: "geometry", stylers: [{ color: "#2b2a26" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#aea490" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#191815" }] },
   { featureType: "administrative.land_parcel", stylers: [{ visibility: "off" }] },
-  { featureType: "poi", elementType: "geometry", stylers: [{ color: "#e6e2d8" }] },
+  { featureType: "poi", elementType: "geometry", stylers: [{ color: "#3a3833" }] },
   { featureType: "poi", elementType: "labels.text.fill", stylers: [{ color: "#8a8170" }] },
-  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#d7f1ec" }] },
-  { featureType: "poi.park", elementType: "labels.text.fill", stylers: [{ color: "#287872" }] },
-  { featureType: "road", elementType: "geometry", stylers: [{ color: "#ffffff" }] },
-  { featureType: "road.arterial", elementType: "labels.text.fill", stylers: [{ color: "#5a5347" }] },
-  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#fbd3ca" }] },
-  { featureType: "road.highway", elementType: "labels.text.fill", stylers: [{ color: "#8f2f1d" }] },
-  { featureType: "transit.line", elementType: "geometry", stylers: [{ color: "#e6e2d8" }] },
-  { featureType: "water", elementType: "geometry", stylers: [{ color: "#b1e3d9" }] },
-  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#287872" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#19403e" }] },
+  { featureType: "poi.park", elementType: "labels.text.fill", stylers: [{ color: "#82cdc1" }] },
+  { featureType: "road", elementType: "geometry", stylers: [{ color: "#43403a" }] },
+  { featureType: "road.arterial", elementType: "labels.text.fill", stylers: [{ color: "#aea490" }] },
+  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#772c1e" }] },
+  { featureType: "road.highway", elementType: "labels.text.fill", stylers: [{ color: "#f7b1a2" }] },
+  { featureType: "transit.line", elementType: "geometry", stylers: [{ color: "#3a3833" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#0c2624" }] },
+  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#82cdc1" }] },
 ];
