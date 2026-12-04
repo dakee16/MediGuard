@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { AlertTriangle, Check, ChevronDown, ExternalLink, FlaskConical, Loader2, MapPin, Minus, Play, ShieldAlert, Split, WifiOff, X } from "lucide-react";
+import { AlertTriangle, Check, ChevronDown, ExternalLink, FlaskConical, Loader2, Minus, Play, ShieldAlert, Split, WifiOff, X } from "lucide-react";
 import { HowItWorks } from "./how-it-works";
 import { LiquidGlass } from "../../../components/ui/liquid-glass";
 import { Field, Input, Textarea } from "../../../components/ui/form";
@@ -93,8 +93,6 @@ function NexusContent() {
   const [pregnant, setPregnant] = useState(false);
   const [egfr, setEgfr] = useState("");
   const [doc, setDoc] = useState("");
-  const [location, setLocation] = useState<{ lat: number; lng: number } | null>(null);
-  const [locError, setLocError] = useState("");
   const [config, setConfig] = useState<ConfigId>("E");
   const [runs, setRuns] = useState<Run[]>([]);
   const resultsRef = useRef<HTMLElement>(null);
@@ -112,7 +110,6 @@ function NexusContent() {
     medications: meds,
     profile: { allergies: list(allergies), conditions: list(conditions), age: age ? Number(age) : undefined, pregnant: pregnant || undefined, egfr: egfr ? Number(egfr) : undefined },
     document_text: doc || undefined,
-    location: location ?? undefined,
   });
 
   function loadDemo(i: number) {
@@ -147,14 +144,6 @@ function NexusContent() {
       }
       patch((r) => ({ ...r, running: false, endedAt: Date.now(), error: r.error ?? (r.report ? undefined : "The run ended without a report.") }));
     }));
-  }
-
-  function locate() {
-    setLocError("");
-    navigator.geolocation?.getCurrentPosition(
-      (p) => setLocation({ lat: p.coords.latitude, lng: p.coords.longitude }),
-      () => setLocError("Location unavailable. Allow location access in the browser, or skip this; it is optional."),
-    );
   }
 
   const busy = runs.some((r) => r.running);
@@ -266,22 +255,16 @@ function NexusContent() {
             </Field>
 
             <div className="space-y-4 border-t border-ink-200 pt-5">
-              <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
-                <label className="block">
+              <label className="block">
                   <span className="text-sm font-bold text-ink-800">Version for Run</span>
                   <select value={config} onChange={(e) => setConfig(e.target.value as ConfigId)}
                     className="mt-1.5 w-full rounded-2xl bg-ink-100/80 border border-ink-200 px-4 py-3 text-base text-ink-900 focus-visible:ring-2 focus-visible:ring-teal-600/50 outline-none">
                     {CONFIGS.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.id})</option>)}
                   </select>
-                </label>
-                <button onClick={locate} className="glass-button px-4 py-3 text-sm">
-                  <MapPin className="w-4 h-4" /> {location ? "Location set" : "Use my location"}
-                </button>
-              </div>
+              </label>
               <p className="text-[13px] leading-snug text-ink-500">
-                {cfgOf(config).help} The letters A to E match the report. Location is optional; it lets Nexus list real pharmacies near you.
+                {cfgOf(config).help} The letters A to E match the report.
               </p>
-              {locError && <p className="text-[13px] text-coral-700">{locError}</p>}
               <div className="flex flex-wrap items-center gap-3">
                 <button disabled={busy || !query.trim()} onClick={() => start([config])} className="btn-primary px-6 py-3 text-base disabled:opacity-50">
                   {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />} Run

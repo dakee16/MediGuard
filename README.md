@@ -54,7 +54,7 @@ flowchart TD
 | Pharmacology | Interactions, duplicate ingredients, dose and instruction conflicts | asks Evidence |
 | Clinical | Allergies, conditions, pregnancy, age, kidney function (eGFR) | asks Evidence |
 | Adherence | Daily schedule and timing conflicts | none |
-| Availability | Right strength and form, licensed seller, honest stock status | Google Places, synthetic listings |
+| Availability | Right strength and form, licensed seller, honest stock status | synthetic listings |
 | Affordability | Cheapest option among equivalent products | synthetic listings |
 | Evidence | Fetches FDA label text and marks each claim backed by the label or not | openFDA |
 | Safety Critic | Argues with the draft and sends weak findings back for revision (up to 2 rounds) | evidence store (read only) |
@@ -119,7 +119,7 @@ What we found:
 | AI model | Google Gemini via its REST API, one model for every agent and baseline (default `gemini-3.5-flash-lite`) |
 | Agent orchestration | Our own code in `lib/nexus/` (no LangChain or LangGraph): parallel specialists, message passing, critic loop, policy gate |
 | Drug data | RxNorm API (NLM) for drug names and ingredients, openFDA drug label API for evidence, DailyMed links for sources |
-| Pharmacy data | Google Places API (Nearby Search) for real pharmacies; synthetic listings for stock and price |
+| Pharmacy data | Synthetic seller listings (labelled as demo data in the app) for products, stock and price |
 | Streaming | `/api/nexus` streams every agent event as NDJSON so the UI animates the run live |
 | Testing | Node's built-in test runner via `tsx` |
 
@@ -137,7 +137,6 @@ the same code.
 | Variable | Needed for | Notes |
 |---|---|---|
 | `GEMINI_API_KEY` | Real AI answers | Without it, Nexus runs in mock mode |
-| `GOOGLE_MAPS_API_KEY` | Real nearby pharmacies | Optional; without it only synthetic listings are used |
 | `NEXUS_MODEL` | Choosing the model | Defaults to `gemini-3.5-flash-lite` |
 | `NEXUS_RPM` | Rate limit | Requests per minute across all agents; defaults to 10 |
 | `NEXUS_MOCK` | Offline mode | `1` returns fixed sample answers with no AI calls |
@@ -174,7 +173,7 @@ lib/nexus/orchestrator.ts         Runs versions A to E
 lib/nexus/agents.ts               The nine agent prompts and the baseline prompt
 lib/nexus/gate.ts                 Safety rules (plain code)
 lib/nexus/llm.ts                  Gemini client: rate limiting, retries, JSON repair, mock mode
-lib/nexus/tools/                  RxNorm, openFDA, Google Places, synthetic listings and demo cases
+lib/nexus/tools/                  RxNorm, openFDA, pharmacy listings and demo cases
 lib/nexus/score.ts                Benchmark metrics
 evaluation/cases.json             The 80 benchmark cases and answer key
 evaluation/results/               Benchmark output
@@ -188,7 +187,7 @@ docs/NEXUS.md                     Detailed technical notes
   which confirms the label names the risk, not its clinical severity.
 - **One run at temperature 0.** Run-to-run variance is not measured; confidence intervals are bootstrapped over cases.
 - **Ceiling effects.** The baseline already detects every issue, so detection metrics cannot separate the versions.
-- **Stock and price are synthetic.** Google Places returns real pharmacies but never their stock or prices.
+- **Seller listings are synthetic.** Products, stock and prices in the access cases are demo data, not live pharmacy data.
 - **Label matching is heuristic.** Some labels lack interaction sections or name drug classes ("NSAIDs") instead of
   individual drugs.
 
