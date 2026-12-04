@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
-import { Camera, Pill, CalendarDays, MapPin, Home, ShieldPlus, LogOut, User as UserIcon, Sparkles } from "lucide-react";
+import { Camera, Pill, CalendarDays, MapPin, Home, ShieldPlus, LogOut, User as UserIcon, Sparkles, Network } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { useAuth } from "../../lib/auth-context";
 
@@ -12,6 +12,7 @@ const TABS = [
   { href: "/medications", label: "Meds", icon: Pill },
   { href: "/schedule", label: "Schedule", icon: CalendarDays },
   { href: "/pharmacy", label: "Pharmacy", icon: MapPin },
+  { href: "/nexus", label: "Nexus", icon: Network },
 ];
 
 export function AppNav() {

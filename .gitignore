@@ -34,3 +34,6 @@ yarn-error.log*
 
 # Vercel
 .vercel
+
+# MediGuard Nexus caches (LLM + HTTP)
+.nexus-cache/

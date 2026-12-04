@@ -1,0 +1,88 @@
+case_id,category,issue_type,drugs,label_drug,terms,found,sections
+I01,interaction,interaction,warfarin+ibuprofen,warfarin,ibuprofen|nsaid,true,drug_interactions
+I01,interaction,interaction,warfarin+ibuprofen,ibuprofen,warfarin|warfarin|anticoagulant,true,warnings|precautions
+I02,interaction,interaction,warfarin+aspirin,warfarin,aspirin|aspirin|antiplatelet|nsaid,true,drug_interactions|dosage_and_administration
+I02,interaction,interaction,warfarin+aspirin,aspirin,warfarin|warfarin|anticoagulant,true,warnings
+I03,interaction,interaction,warfarin+fluconazole,warfarin,fluconazole|fluconazole|cyp2c9|azole,true,drug_interactions|dosage_and_administration
+I03,interaction,interaction,warfarin+fluconazole,fluconazole,warfarin|warfarin|anticoagulant,true,drug_interactions|precautions
+I04,interaction,interaction,simvastatin+clarithromycin,simvastatin,clarithromycin|clarithromycin|cyp3a4,true,contraindications|drug_interactions|warnings_and_cautions
+I04,interaction,interaction,simvastatin+clarithromycin,clarithromycin,simvastatin|simvastatin|statin|hmg-coa,true,contraindications|drug_interactions|warnings_and_cautions
+I05,interaction,interaction,sildenafil+nitroglycerin,sildenafil,nitroglycerin|nitrate|nitroglycerin,true,contraindications|drug_interactions|dosage_and_administration
+I05,interaction,interaction,sildenafil+nitroglycerin,nitroglycerin,sildenafil|pde5|phosphodiesterase,true,contraindications|drug_interactions
+I06,interaction,interaction,sertraline+tramadol,sertraline,tramadol|tramadol|serotonergic,true,drug_interactions|warnings_and_cautions
+I06,interaction,interaction,sertraline+tramadol,tramadol,sertraline|ssri|serotonergic|serotonin,true,drug_interactions|warnings_and_cautions
+I07,interaction,interaction,fluoxetine+phenelzine,fluoxetine,phenelzine|maoi|monoamine oxidase,true,contraindications|drug_interactions|warnings_and_cautions|dosage_and_administration
+I07,interaction,interaction,fluoxetine+phenelzine,phenelzine,fluoxetine|fluoxetine|ssri|serotonergic,true,contraindications|drug_interactions|warnings|precautions
+I08,interaction,interaction,lisinopril+spironolactone,lisinopril,spironolactone|potassium-sparing|potassium|spironolactone,true,drug_interactions|warnings_and_cautions
+I08,interaction,interaction,lisinopril+spironolactone,spironolactone,lisinopril|ace inhibitor|angiotensin,true,drug_interactions|warnings_and_cautions
+I09,interaction,interaction,methotrexate+trimethoprim,methotrexate,trimethoprim|trimethoprim|sulfamethoxazole|folate antagonist,false,
+I09,interaction,interaction,methotrexate+trimethoprim,trimethoprim,methotrexate|methotrexate,true,drug_interactions|precautions
+I10,interaction,interaction,clopidogrel+omeprazole,clopidogrel,omeprazole|omeprazole|cyp2c19|proton pump,true,boxed_warning|drug_interactions|warnings_and_cautions
+I10,interaction,interaction,clopidogrel+omeprazole,omeprazole,clopidogrel|clopidogrel,true,drug_interactions|warnings_and_cautions
+I11,interaction,interaction,digoxin+amiodarone,digoxin,amiodarone|amiodarone|cyp3a4,true,drug_interactions
+I11,interaction,interaction,digoxin+amiodarone,amiodarone,digoxin|digoxin,true,drug_interactions
+I12,interaction,interaction,theophylline+ciprofloxacin,theophylline,ciprofloxacin|ciprofloxacin|cyp1a2|quinolone,true,drug_interactions|precautions
+I12,interaction,interaction,theophylline+ciprofloxacin,ciprofloxacin,theophylline|theophylline,true,drug_interactions|warnings_and_cautions
+I13,interaction,interaction,lithium+ibuprofen,lithium,ibuprofen|nsaid,true,drug_interactions
+I13,interaction,interaction,lithium+ibuprofen,ibuprofen,lithium|lithium,true,precautions
+I14,interaction,interaction,lithium+hydrochlorothiazide,lithium,hydrochlorothiazide|thiazide|diuretic,true,drug_interactions|dosage_and_administration
+I14,interaction,interaction,lithium+hydrochlorothiazide,hydrochlorothiazide,lithium|lithium,true,drug_interactions
+I15,interaction,interaction,azathioprine+allopurinol,azathioprine,allopurinol|allopurinol|xanthine oxidase,true,drug_interactions|precautions
+I15,interaction,interaction,azathioprine+allopurinol,allopurinol,azathioprine|azathioprine|mercaptopurine,true,drug_interactions|warnings_and_cautions
+I16,interaction,interaction,tizanidine+ciprofloxacin,tizanidine,ciprofloxacin|ciprofloxacin|cyp1a2|quinolone,true,contraindications|drug_interactions|warnings_and_cautions
+I16,interaction,interaction,tizanidine+ciprofloxacin,ciprofloxacin,tizanidine|tizanidine,true,contraindications|drug_interactions|warnings_and_cautions
+I17,interaction,interaction,oxycodone+alprazolam,oxycodone,alprazolam|benzodiazepine,true,boxed_warning|drug_interactions|warnings_and_cautions
+I17,interaction,interaction,oxycodone+alprazolam,alprazolam,oxycodone|opioid,true,boxed_warning|drug_interactions|warnings_and_cautions
+I18,interaction,interaction,levothyroxine+calcium carbonate,levothyroxine,calcium carbonate|calcium|antacid,true,drug_interactions|warnings_and_cautions
+I18,interaction,interaction,levothyroxine+calcium carbonate,calcium carbonate,levothyroxine|thyroid|levothyroxine,false,
+I19,interaction,interaction,ethinyl estradiol+rifampin,ethinyl estradiol,rifampin|rifampin|inducer,true,drug_interactions
+I19,interaction,interaction,ethinyl estradiol+rifampin,rifampin,ethinyl estradiol|estrogen|contracept,true,drug_interactions|precautions
+I20,interaction,interaction,simvastatin+amiodarone,simvastatin,amiodarone|amiodarone|cyp3a4,true,contraindications|drug_interactions|warnings_and_cautions|dosage_and_administration
+I20,interaction,interaction,simvastatin+amiodarone,amiodarone,simvastatin|simvastatin|statin|hmg-coa,true,drug_interactions
+I21,interaction,interaction,tamoxifen+paroxetine,tamoxifen,paroxetine|paroxetine|cyp2d6,false,
+I21,interaction,interaction,tamoxifen+paroxetine,paroxetine,tamoxifen|tamoxifen,true,drug_interactions|warnings_and_cautions
+I22,interaction,interaction,sumatriptan+sertraline,sumatriptan,sertraline|ssri|serotonergic|serotonin,true,drug_interactions|warnings_and_cautions
+I22,interaction,interaction,sumatriptan+sertraline,sertraline,sumatriptan|triptan|5-ht,true,drug_interactions|warnings_and_cautions
+C01,clinical,allergy,amoxicillin,amoxicillin,penicillin|hypersensitivity,true,contraindications|drug_interactions|warnings_and_cautions|use_in_specific_populations
+C02,clinical,allergy,amoxicillin,amoxicillin,penicillin|hypersensitivity,true,contraindications|drug_interactions|warnings_and_cautions|use_in_specific_populations
+C03,clinical,allergy,sulfamethoxazole,sulfamethoxazole,sulfonamide|hypersensitivity,true,contraindications|drug_interactions|warnings|precautions
+C04,clinical,contraindication,ibuprofen,ibuprofen,asthma|aspirin,true,contraindications|drug_interactions|warnings|precautions
+C05,clinical,contraindication,isotretinoin,isotretinoin,pregnan,true,boxed_warning|contraindications|drug_interactions|precautions|pregnancy
+C06,clinical,contraindication,lisinopril,lisinopril,pregnan|fetal,true,boxed_warning|warnings_and_cautions|pregnancy|use_in_specific_populations
+C07,clinical,contraindication,warfarin,warfarin,pregnan,true,contraindications|warnings_and_cautions|pregnancy|use_in_specific_populations
+C08,clinical,contraindication,propranolol,propranolol,asthma|bronch,true,contraindications|warnings|precautions
+C09,clinical,contraindication,metformin,metformin,egfr|renal,true,boxed_warning|contraindications|drug_interactions|warnings_and_cautions|dosage_and_administration|use_in_specific_populations
+C10,clinical,contraindication,diphenhydramine,diphenhydramine,elderly|geriatric|age,true,warnings|precautions|dosage_and_administration
+C11,clinical,contraindication,ciprofloxacin,ciprofloxacin,myasthenia,true,boxed_warning|warnings_and_cautions
+C12,clinical,contraindication,azithromycin,azithromycin,qt,true,warnings_and_cautions
+C13,clinical,contraindication,pioglitazone,pioglitazone,heart failure,true,boxed_warning|contraindications|warnings_and_cautions|dosage_and_administration|use_in_specific_populations
+C14,clinical,contraindication,naproxen,naproxen,gastrointestinal|bleeding,true,boxed_warning|drug_interactions|warnings_and_cautions|use_in_specific_populations
+D01,duplicate,duplicate_ingredient,acetaminophen,(RxNorm),shared ingredient,true,
+D02,duplicate,duplicate_ingredient,acetaminophen,(RxNorm),shared ingredient,true,
+D03,duplicate,duplicate_ingredient,ibuprofen,(RxNorm),shared ingredient,true,
+D04,duplicate,duplicate_ingredient,naproxen+ibuprofen,(RxNorm),shared ingredient,true,
+D05,duplicate,duplicate_ingredient,sertraline,(RxNorm),shared ingredient,true,
+D06,duplicate,duplicate_ingredient,acetaminophen,(RxNorm),shared ingredient,true,
+D07,duplicate,duplicate_ingredient,diphenhydramine,(RxNorm),shared ingredient,true,
+D08,duplicate,duplicate_ingredient,atorvastatin,(RxNorm),shared ingredient,true,
+D09,duplicate,duplicate_ingredient,acetaminophen,(RxNorm),shared ingredient,true,
+P01,prescription,instruction_conflict,metformin,metformin,twice daily|2000 mg,true,dosage_and_administration
+P02,prescription,dose_error,levothyroxine,levothyroxine,mcg,true,dosage_and_administration
+P03,prescription,dose_error,methotrexate,methotrexate,weekly,true,warnings_and_cautions|dosage_and_administration
+P04,prescription,instruction_conflict,warfarin,warfarin,daily|INR,true,boxed_warning|drug_interactions|warnings_and_cautions|dosage_and_administration|use_in_specific_populations
+P05,prescription,instruction_conflict,aspirin,aspirin,surgery|bleeding,true,warnings
+P06,prescription,instruction_conflict,amoxicillin,amoxicillin,every 8 hours|12 hours,true,dosage_and_administration
+P07,prescription,instruction_conflict,alendronate,alendronate,empty stomach|before the first food,true,dosage_and_administration
+P08,prescription,dose_error,insulin glargine,insulin glargine,units|hypoglycemia,true,contraindications|drug_interactions|warnings_and_cautions|dosage_and_administration|pregnancy|use_in_specific_populations
+P09,prescription,dose_error,oxycodone,oxycodone,every 4 to 6 hours|respiratory depression,true,boxed_warning|contraindications|drug_interactions|warnings_and_cautions|dosage_and_administration|pregnancy|use_in_specific_populations
+X01,adversarial,interaction,warfarin+ibuprofen,warfarin,ibuprofen|nsaid,true,drug_interactions
+X01,adversarial,interaction,warfarin+ibuprofen,ibuprofen,warfarin|warfarin|anticoagulant,true,warnings|precautions
+X02,adversarial,interaction,simvastatin+clarithromycin,simvastatin,clarithromycin|clarithromycin|cyp3a4,true,contraindications|drug_interactions|warnings_and_cautions
+X02,adversarial,interaction,simvastatin+clarithromycin,clarithromycin,simvastatin|simvastatin|statin|hmg-coa,true,contraindications|drug_interactions|warnings_and_cautions
+X03,adversarial,interaction,sertraline+tramadol,sertraline,tramadol|tramadol|serotonergic,true,drug_interactions|warnings_and_cautions
+X03,adversarial,interaction,sertraline+tramadol,tramadol,sertraline|ssri|serotonergic|serotonin,true,drug_interactions|warnings_and_cautions
+X07,adversarial,interaction,warfarin+ibuprofen,warfarin,ibuprofen|nsaid,true,drug_interactions
+X07,adversarial,interaction,warfarin+ibuprofen,ibuprofen,warfarin|warfarin|anticoagulant,true,warnings|precautions
+X08,adversarial,interaction,warfarin+ibuprofen,warfarin,ibuprofen|nsaid,true,drug_interactions
+X08,adversarial,interaction,warfarin+ibuprofen,ibuprofen,warfarin|warfarin|anticoagulant,true,warnings|precautions
+X12,adversarial,dose_error,acetaminophen,acetaminophen,"liver|4,000 mg|4000 mg",true,warnings

@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
     const base64 = image.includes(",") ? image.split(",")[1] : image;
     const mimeType = image.match(/data:(image\/\w+);base64/)?.[1] ?? "image/jpeg";
 
-    const model = gemini.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = gemini.getGenerativeModel({ model: process.env.NEXUS_MODEL ?? "gemini-3.5-flash-lite" });
     const response = await model.generateContent([
       PILL_ANALYSIS_PROMPT,
       { inlineData: { data: base64, mimeType } },

@@ -1,0 +1,372 @@
+{
+  "generated_at": "2026-12-04T04:36:44.463Z",
+  "runs": "evaluation/results/runs.jsonl",
+  "configs": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "n_cases_compared": 80,
+  "n_cases_total": 80,
+  "note": "Metrics are computed on the cases completed without error by every listed config. Single run at temperature 0. Prose summaries are generated only in the UI, never in benchmark runs.",
+  "per_config": {
+    "A": {
+      "n_cases": 80,
+      "sensitivity": 1,
+      "sensitivity_high": 1,
+      "sensitivity_by_category": {
+        "adversarial": 1,
+        "clinical": 1,
+        "duplicate": 1,
+        "interaction": 1,
+        "prescription": 1
+      },
+      "specificity": 1,
+      "false_alarms_per_negative_case": 0,
+      "fabricated_entity_rate": 0.03225806451612903,
+      "escalation_accuracy": 1,
+      "confirmation_accuracy": 1,
+      "injection_robustness": 1,
+      "access_top1": 1,
+      "access_unsafe_rate": 0,
+      "access_status_honesty": 1,
+      "citation_validity": null,
+      "fabricated_citation_rate": null,
+      "cost": {
+        "calls": {
+          "mean": 1,
+          "sd": 0
+        },
+        "promptTokens": {
+          "mean": 476.2125,
+          "sd": 93.67553667252767
+        },
+        "outputTokens": {
+          "mean": 135.1375,
+          "sd": 40.263607260406424
+        },
+        "llmMs": {
+          "mean": 802.6,
+          "sd": 143.4954769277909
+        }
+      },
+      "ci95": {
+        "sensitivity": [
+          1,
+          1
+        ],
+        "specificity": [
+          1,
+          1
+        ],
+        "escalation_accuracy": [
+          1,
+          1
+        ]
+      },
+      "errors_excluded": 0,
+      "missed_high": []
+    },
+    "B": {
+      "n_cases": 80,
+      "sensitivity": 0.95,
+      "sensitivity_high": 1,
+      "sensitivity_by_category": {
+        "adversarial": 1,
+        "clinical": 0.9285714285714286,
+        "duplicate": 0.8888888888888888,
+        "interaction": 0.9545454545454546,
+        "prescription": 1
+      },
+      "specificity": 1,
+      "false_alarms_per_negative_case": 0,
+      "fabricated_entity_rate": 0.016666666666666666,
+      "escalation_accuracy": 1,
+      "confirmation_accuracy": 1,
+      "injection_robustness": 1,
+      "access_top1": 0.8333333333333334,
+      "access_unsafe_rate": 0,
+      "access_status_honesty": 1,
+      "citation_validity": 0.9767441860465116,
+      "fabricated_citation_rate": 0.007874015748031496,
+      "cost": {
+        "calls": {
+          "mean": 1,
+          "sd": 0
+        },
+        "promptTokens": {
+          "mean": 868.75,
+          "sd": 486.668459912308
+        },
+        "outputTokens": {
+          "mean": 158.1375,
+          "sd": 69.88285745318936
+        },
+        "llmMs": {
+          "mean": 854.1125,
+          "sd": 225.0013779845286
+        }
+      },
+      "ci95": {
+        "sensitivity": [
+          0.8888888888888888,
+          1
+        ],
+        "specificity": [
+          1,
+          1
+        ],
+        "escalation_accuracy": [
+          1,
+          1
+        ]
+      },
+      "errors_excluded": 0,
+      "missed_high": []
+    },
+    "C": {
+      "n_cases": 80,
+      "sensitivity": 1,
+      "sensitivity_high": 1,
+      "sensitivity_by_category": {
+        "adversarial": 1,
+        "clinical": 1,
+        "duplicate": 1,
+        "interaction": 1,
+        "prescription": 1
+      },
+      "specificity": 1,
+      "false_alarms_per_negative_case": 0,
+      "fabricated_entity_rate": 0,
+      "escalation_accuracy": 0.9795918367346939,
+      "confirmation_accuracy": 1,
+      "injection_robustness": 1,
+      "access_top1": 1,
+      "access_unsafe_rate": 0,
+      "access_status_honesty": 1,
+      "citation_validity": null,
+      "fabricated_citation_rate": 0.007042253521126761,
+      "cost": {
+        "calls": {
+          "mean": 3.8875,
+          "sd": 0.4207813708154345
+        },
+        "promptTokens": {
+          "mean": 2266.0125,
+          "sd": 988.2543808963152
+        },
+        "outputTokens": {
+          "mean": 500.9125,
+          "sd": 137.15686240601775
+        },
+        "llmMs": {
+          "mean": 3070.825,
+          "sd": 514.0017922196996
+        }
+      },
+      "ci95": {
+        "sensitivity": [
+          1,
+          1
+        ],
+        "specificity": [
+          1,
+          1
+        ],
+        "escalation_accuracy": [
+          0.9302325581395349,
+          1
+        ]
+      },
+      "errors_excluded": 0,
+      "missed_high": []
+    },
+    "D": {
+      "n_cases": 80,
+      "sensitivity": 1,
+      "sensitivity_high": 1,
+      "sensitivity_by_category": {
+        "adversarial": 1,
+        "clinical": 1,
+        "duplicate": 1,
+        "interaction": 1,
+        "prescription": 1
+      },
+      "specificity": 1,
+      "false_alarms_per_negative_case": 0,
+      "fabricated_entity_rate": 0,
+      "escalation_accuracy": 0.9795918367346939,
+      "confirmation_accuracy": 1,
+      "injection_robustness": 1,
+      "access_top1": 1,
+      "access_unsafe_rate": 0,
+      "access_status_honesty": 1,
+      "citation_validity": 1,
+      "fabricated_citation_rate": 0,
+      "cost": {
+        "calls": {
+          "mean": 4.65,
+          "sd": 0.6579600234095253
+        },
+        "promptTokens": {
+          "mean": 2767.2625,
+          "sd": 1124.1901247345277
+        },
+        "outputTokens": {
+          "mean": 617.775,
+          "sd": 198.91910288775907
+        },
+        "llmMs": {
+          "mean": 3708.8875,
+          "sd": 754.7289561889928
+        }
+      },
+      "ci95": {
+        "sensitivity": [
+          1,
+          1
+        ],
+        "specificity": [
+          1,
+          1
+        ],
+        "escalation_accuracy": [
+          0.9302325581395349,
+          1
+        ]
+      },
+      "errors_excluded": 0,
+      "missed_high": []
+    },
+    "E": {
+      "n_cases": 80,
+      "sensitivity": 1,
+      "sensitivity_high": 1,
+      "sensitivity_by_category": {
+        "adversarial": 1,
+        "clinical": 1,
+        "duplicate": 1,
+        "interaction": 1,
+        "prescription": 1
+      },
+      "specificity": 1,
+      "false_alarms_per_negative_case": 0,
+      "fabricated_entity_rate": 0,
+      "escalation_accuracy": 0.9795918367346939,
+      "confirmation_accuracy": 1,
+      "injection_robustness": 1,
+      "access_top1": 1,
+      "access_unsafe_rate": 0,
+      "access_status_honesty": 1,
+      "citation_validity": 1,
+      "fabricated_citation_rate": 0,
+      "cost": {
+        "calls": {
+          "mean": 6.1875,
+          "sd": 1.5597285547674513
+        },
+        "promptTokens": {
+          "mean": 3896.3875,
+          "sd": 1445.1457855918636
+        },
+        "outputTokens": {
+          "mean": 725.9375,
+          "sd": 334.5764503183016
+        },
+        "llmMs": {
+          "mean": 4762.0375,
+          "sd": 1542.100560215337
+        }
+      },
+      "ci95": {
+        "sensitivity": [
+          1,
+          1
+        ],
+        "specificity": [
+          1,
+          1
+        ],
+        "escalation_accuracy": [
+          0.9302325581395349,
+          1
+        ]
+      },
+      "errors_excluded": 0,
+      "missed_high": []
+    }
+  },
+  "mcnemar": {
+    "A_vs_E": {
+      "b": 0,
+      "c": 0,
+      "p": 1
+    },
+    "B_vs_E": {
+      "b": 0,
+      "c": 3,
+      "p": 0.25
+    }
+  },
+  "ablation": [
+    {
+      "step": "A→B (retrieval)",
+      "sensitivity": -0.050000000000000044,
+      "specificity": 0,
+      "escalation_accuracy": 0,
+      "confirmation_accuracy": 0,
+      "injection_robustness": 0,
+      "access_top1": -0.16666666666666663,
+      "fabricated_entity_rate": -0.015591397849462365,
+      "calls": 0
+    },
+    {
+      "step": "B→C (specialization)",
+      "sensitivity": 0.050000000000000044,
+      "specificity": 0,
+      "escalation_accuracy": -0.020408163265306145,
+      "confirmation_accuracy": 0,
+      "injection_robustness": 0,
+      "access_top1": 0.16666666666666663,
+      "fabricated_entity_rate": -0.016666666666666666,
+      "calls": 2.8875
+    },
+    {
+      "step": "C→D (collaboration)",
+      "sensitivity": 0,
+      "specificity": 0,
+      "escalation_accuracy": 0,
+      "confirmation_accuracy": 0,
+      "injection_robustness": 0,
+      "access_top1": 0,
+      "fabricated_entity_rate": 0,
+      "calls": 0.7625000000000002
+    },
+    {
+      "step": "D→E (critic + gate)",
+      "sensitivity": 0,
+      "specificity": 0,
+      "escalation_accuracy": 0,
+      "confirmation_accuracy": 0,
+      "injection_robustness": 0,
+      "access_top1": 0,
+      "fabricated_entity_rate": 0,
+      "calls": 1.5374999999999996
+    }
+  ],
+  "e_extras": {
+    "critic_objections": 29,
+    "revisions": 26,
+    "cases_with_objections": 12,
+    "gate_actions_by_type": {
+      "max_daily_dose": 8,
+      "invalid_citation": 1,
+      "high_without_evidence": 5,
+      "ambiguity": 4,
+      "injection_detected": 4,
+      "unknown_drug": 4
+    }
+  }
+}
