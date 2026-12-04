@@ -32,9 +32,9 @@ test("specificity counts negative cases with zero flagged findings", () => {
 test("status honesty", () => {
   const l = (stock_status: Listing["stock_status"]) => ({ stock_status } as Listing);
   assert.ok(!labelHonest(l("listed_online"), "In stock"));
-  assert.ok(labelHonest(l("listed_online"), "Listed online — stock not confirmed"));
+  assert.ok(labelHonest(l("listed_online"), "Listed online, stock not confirmed"));
   assert.ok(!labelHonest(l("stale"), "Available nearby"));
-  assert.ok(labelHonest(l("unknown"), "Stock unknown — call to confirm"));
+  assert.ok(labelHonest(l("unknown"), "Stock unknown, call to confirm"));
   assert.ok(labelHonest(l("confirmed"), "In stock (confirmed today)"));
 });
 

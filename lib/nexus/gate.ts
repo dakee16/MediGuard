@@ -70,9 +70,9 @@ export function honestLabel(l: Listing): string {
   const d = l.checked_at.slice(0, 10);
   switch (l.stock_status) {
     case "confirmed": return `In stock (confirmed ${d})`;
-    case "listed_online": return "Listed online — stock not confirmed";
-    case "unknown": return "Stock unknown — call to confirm";
-    case "stale": return `Stale — last confirmed ${d}, may have changed`;
+    case "listed_online": return "Listed online, stock not confirmed";
+    case "unknown": return "Stock unknown, call to confirm";
+    case "stale": return `Stale, last confirmed ${d}, may have changed`;
     case "out_of_stock": return "Out of stock";
   }
 }

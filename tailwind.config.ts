@@ -15,9 +15,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["var(--font-inter)", "system-ui", "Arial", "sans-serif"], // one sans family for headings and body
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-inter)", "system-ui", "Arial", "sans-serif"], // labels use the sans too (tabular figures via CSS)
+        display: ["var(--font-sans)", "system-ui", "Arial", "sans-serif"], // one sans family for headings and body
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-sans)", "system-ui", "Arial", "sans-serif"], // labels use the sans too (tabular figures via CSS)
       },
       // Palettes are mirrored (50<->950 …) for permanent dark mode.
       colors: {

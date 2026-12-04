@@ -19,7 +19,20 @@ body {
   background: rgb(var(--bg));
   color: rgb(var(--fg));
   overflow-x: hidden;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
 }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+
+/* Nexus run motion: only plays in response to Run (reduced-motion users get it instantly, see bottom). */
+@keyframes nx-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.nx-in { animation: nx-in 280ms ease-out both; }
+/* Chatbot "typing" dots. */
+@keyframes nx-dot { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.nx-dots span { animation: nx-dot 1.2s infinite; }
+.nx-dots span:nth-child(2) { animation-delay: 0.15s; }
+.nx-dots span:nth-child(3) { animation-delay: 0.3s; }
 
 ::selection { background: rgba(54, 194, 214, 0.3); }
 

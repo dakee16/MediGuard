@@ -230,7 +230,7 @@ export async function runCase(input: CaseInput, config: ConfigId, emit: Emit = (
       else extra.push({ name, ...patch });
     }
     st.meds.push(...(await normalize(extra)));
-    for (const m of st.meds) if (m.norm && !m.norm.matched) missing.add(`Could not identify "${m.name}" — what is the exact name on the label?`);
+    for (const m of st.meds) if (m.norm && !m.norm.matched) missing.add(`Could not identify "${m.name}". What is the exact name on the label?`);
     const ambiguous = st.meds.some((m) => m.ambiguous);
     record("intake", { ...intake, missing_info: [...missing] });
 

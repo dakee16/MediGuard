@@ -95,5 +95,5 @@ export const pharmacyToListing = (p: Pharmacy, drug: string): Listing => ({
   stock_status: "unknown",
   checked_at: new Date().toISOString(),
   distance_mi: parseFloat(p.distance),
-  note: "Real pharmacy (Google Places). Stock and price unknown — call to confirm.",
+  note: "Real pharmacy (Google Places). Stock and price unknown, call to confirm.",
 });
